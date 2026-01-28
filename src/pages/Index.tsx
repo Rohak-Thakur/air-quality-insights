@@ -3,6 +3,7 @@ import AQICard from "@/components/AQICard";
 import AQITrendChart from "@/components/AQITrendChart";
 import PollutantCard from "@/components/PollutantCard";
 import HealthWarnings from "@/components/HealthWarnings";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const trendData = [
   { day: "Mon", aqi: 245 },
@@ -27,9 +28,12 @@ const Index = () => {
         {/* Header */}
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-lg font-semibold text-foreground">AQI</h1>
-          <button className="p-2 hover:bg-muted rounded-lg transition-colors">
-            <Menu className="h-5 w-5 text-muted-foreground" />
-          </button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <button className="p-2 hover:bg-muted rounded-lg transition-colors">
+              <Menu className="h-5 w-5 text-muted-foreground" />
+            </button>
+          </div>
         </div>
 
         {/* Main Grid */}
