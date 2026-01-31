@@ -6,6 +6,7 @@ interface AQICardProps {
   temperature: number;
   windSpeed: number;
   humidity: number;
+  city?: string;
 }
 
 const getAQIColor = (aqi: number) => {
@@ -17,7 +18,7 @@ const getAQIColor = (aqi: number) => {
   return "from-rose-800 to-rose-900";
 };
 
-const AQICard = ({ aqi, status, temperature, windSpeed, humidity }: AQICardProps) => {
+const AQICard = ({ aqi, status, temperature, windSpeed, humidity, city = "New Delhi" }: AQICardProps) => {
   return (
     <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${getAQIColor(aqi)} p-6 text-white min-h-[280px] flex flex-col justify-between`}>
       {/* Background overlay effect */}
@@ -25,7 +26,7 @@ const AQICard = ({ aqi, status, temperature, windSpeed, humidity }: AQICardProps
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/40 to-transparent" />
       
       <div className="relative z-10">
-        <p className="text-sm font-medium opacity-80">📍 New Delhi</p>
+        <p className="text-sm font-medium opacity-80">📍 {city}</p>
       </div>
       
       <div className="relative z-10 text-center py-4">
