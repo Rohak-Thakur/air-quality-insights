@@ -20,7 +20,7 @@ const getAQIColor = (aqi: number) => {
 
 const AQICard = ({ aqi, status, temperature, windSpeed, humidity, city = "New Delhi" }: AQICardProps) => {
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${getAQIColor(aqi)} p-6 text-white min-h-[280px] flex flex-col justify-between`}>
+    <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${getAQIColor(aqi)} p-6 text-white h-full min-h-[400px] flex flex-col justify-between`}>
       {/* Background overlay effect */}
       <div className="absolute inset-0 bg-black/20" />
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/40 to-transparent" />
