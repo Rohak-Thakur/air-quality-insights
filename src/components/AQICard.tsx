@@ -7,6 +7,7 @@ interface AQICardProps {
   windSpeed: number;
   humidity: number;
   city?: string;
+  reasoning?: string;
 }
 
 const getAQIColor = (aqi: number) => {
@@ -18,7 +19,7 @@ const getAQIColor = (aqi: number) => {
   return "from-rose-800 to-rose-900";
 };
 
-const AQICard = ({ aqi, status, temperature, windSpeed, humidity, city = "New Delhi" }: AQICardProps) => {
+const AQICard = ({ aqi, status, temperature, windSpeed, humidity, city = "New Delhi", reasoning }: AQICardProps) => {
   return (
     <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${getAQIColor(aqi)} p-6 text-white h-full min-h-[400px] flex flex-col justify-between`}>
       {/* Background overlay effect */}
@@ -33,6 +34,17 @@ const AQICard = ({ aqi, status, temperature, windSpeed, humidity, city = "New De
         <p className="text-7xl font-bold tracking-tight">{aqi}</p>
         <p className="text-lg font-medium mt-1">AQI</p>
         <p className="text-xl font-semibold mt-2 text-yellow-200">{status}</p>
+        
+        {/* ⭐ ADD THIS - Reasoning Text */}
+        {reasoning && (
+          <div className="mt-4 mx-auto max-w-md">
+            <div className="p-3 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20">
+              <p className="text-sm text-white/95 leading-relaxed">
+                💡 {reasoning}
+              </p>
+            </div>
+          </div>
+        )}
       </div>
       
       <div className="relative z-10 flex justify-between text-sm">

@@ -9,18 +9,24 @@ import { useAQIData } from "@/hooks/useAQIData";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const Index = () => {
-  const { data: aqiData, isLoading, error, refetch, isFetching } = useAQIData("delhi");
+  const { data: aqiData, isLoading, error, refetch, isFetching } = useAQIData();
 
   const today = new Date();
   const startDate = format(subDays(today, 6), "MMM dd, yyyy");
   const endDate = format(today, "MMM dd, yyyy");
 
   const pollutants = aqiData ? [
-    { name: "PM2.5", value: aqiData.pollutants.pm25, unit: "µg/m³", color: "#f97316" },
-    { name: "PM10", value: aqiData.pollutants.pm10, unit: "µg/m³", color: "#ef4444" },
-    { name: "NO2", value: aqiData.pollutants.no2, unit: "µg/m³", color: "#22c55e" },
-  ] : [];
-
+  { name: "PM2.5", value: aqiData.pollutants.pm25, unit: "µg/m³", color: "#f97316" },
+  { name: "PM10", value: aqiData.pollutants.pm10, unit: "µg/m³", color: "#ef4444" },
+  { name: "CO", value: aqiData.pollutants.co, unit: "ppm", color: "#ffa502" },
+  { name: "SO₂", value: aqiData.pollutants.so2, unit: "ppm", color: "#ff6348" },
+  { name: "NH₃", value: aqiData.pollutants.nh3, unit: "ppm", color: "#ff7979" },
+  { name: "VOC", value: aqiData.pollutants.voc, unit: "ppm", color: "#f59e0b" },
+  { name: "Benzene", value: aqiData.pollutants.benzene, unit: "ppm", color: "#ff4757" },
+  { name: "LPG", value: aqiData.pollutants.lpg, unit: "ppm", color: "#747d8c" },
+  { name: "Smoke", value: aqiData.pollutants.smoke, unit: "ppm", color: "#95a5a6" },
+  { name: "Methane", value: aqiData.pollutants.methane, unit: "ppm", color: "#57606f" },
+] : [];
   return (
     <div className="min-h-screen bg-background p-4 md:p-6">
       <div className="max-w-4xl mx-auto">
@@ -63,6 +69,8 @@ const Index = () => {
                 windSpeed={aqiData?.windSpeed ?? 3.6}
                 humidity={aqiData?.humidity ?? 21}
                 city={aqiData?.city ?? "New Delhi"}
+                reasoning={aqiData.reasoning}
+
               />
             )}
           </div>
