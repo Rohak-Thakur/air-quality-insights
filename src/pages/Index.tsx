@@ -7,9 +7,14 @@ import HealthWarnings from "@/components/HealthWarnings";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useAQIData } from "@/hooks/useAQIData";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useGeolocation } from "@/hooks/useGeolocation";
+import PredictionCard from "@/components/PredictionCard";
+
 
 const Index = () => {
+  
   const { data: aqiData, isLoading, error, refetch, isFetching } = useAQIData();
+  const location = useGeolocation(); 
 
   const today = new Date();
   const startDate = format(subDays(today, 6), "MMM dd, yyyy");
@@ -43,7 +48,9 @@ const Index = () => {
               <RefreshCw className={`h-5 w-5 text-muted-foreground ${isFetching ? 'animate-spin' : ''}`} />
             </button>
             <ThemeToggle />
-            <button className="p-2 hover:bg-muted rounded-lg transition-colors">
+            <button 
+           
+            className="p-2 hover:bg-muted rounded-lg transition-colors">
               <Menu className="h-5 w-5 text-muted-foreground" />
             </button>
           </div>
@@ -68,7 +75,7 @@ const Index = () => {
                 temperature={aqiData?.temperature ?? 23}
                 windSpeed={aqiData?.windSpeed ?? 3.6}
                 humidity={aqiData?.humidity ?? 21}
-                city={aqiData?.city ?? "New Delhi"}
+                city={location.loading ? "Loading..." : location.city}
                 reasoning={aqiData.reasoning}
 
               />
@@ -92,6 +99,13 @@ const Index = () => {
           <div>
             <HealthWarnings />
           </div>
+          <div>
+    {isLoading ? (
+      <Skeleton className="h-[260px] rounded-2xl" />
+    ) : (
+      <PredictionCard predictions={aqiData?.predictions} />
+    )}
+  </div>
         </div>
 
         {/* Pollutant Readings */}

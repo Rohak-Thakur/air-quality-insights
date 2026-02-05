@@ -22,6 +22,16 @@ export interface LocalAQIData {
   forecast: Array<{ day: string; aqi: number }>;
   lastUpdated: string;
   reasoning?: string; // ⭐ NEW - reasoning from your backend!
+ predictions?: {
+    summary: string;
+    next_24h: Array<any>;
+    high_pollution_events: Array<any>;
+    statistics: {
+      average_predicted_aqi: number;
+      max_predicted_aqi: number;
+      trend: string;
+    };
+  };
 }
 
 export const fetchLocalAQIData = async (): Promise<LocalAQIData> => {
@@ -45,9 +55,9 @@ export const fetchLocalAQIData = async (): Promise<LocalAQIData> => {
       aqi: currentData.aqi,
       city: currentData.location,
       status: currentData.category,
-      temperature: currentData.sensor_values.temperature,
-      windSpeed: 3.6, // Can be added to backend later
-      humidity: currentData.sensor_values.humidity,
+      temperature: Math.round(currentData.sensor_values.temperature * 10) / 10, // 1 decimal
+windSpeed: 3.6,
+humidity: Math.round(currentData.sensor_values.humidity * 10) / 10, // 1 decimal
       pollutants: {
   pm25: Math.round(currentData.sensor_values.pm25),
   pm10: Math.round(currentData.sensor_values.pm10),
@@ -66,6 +76,7 @@ export const fetchLocalAQIData = async (): Promise<LocalAQIData> => {
       })),
       lastUpdated: currentData.timestamp,
       reasoning: currentData.reasoning.short_summary, // ⭐ NEW!
+      predictions: currentData.predictions, // ⭐ NEW!
     };
   } catch (error) {
     console.error('Error fetching local AQI data:', error);
