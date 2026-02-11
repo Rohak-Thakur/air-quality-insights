@@ -4,6 +4,7 @@ import AQICard from "@/components/AQICard";
 import AQITrendChart from "@/components/AQITrendChart";
 import PollutantCard from "@/components/PollutantCard";
 import HealthWarnings from "@/components/HealthWarnings";
+import PredictionCard from "@/components/PredictionCard";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useAQIData } from "@/hooks/useAQIData";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -106,6 +107,18 @@ const Index = () => {
       <PredictionCard predictions={aqiData?.predictions} />
     )}
   </div>
+        </div>
+
+        {/* Prediction Card */}
+        <div className="mt-4">
+          {isLoading ? (
+            <Skeleton className="h-[200px] rounded-2xl" />
+          ) : (
+            <PredictionCard 
+              forecast={aqiData?.forecast ?? []} 
+              currentAqi={aqiData?.aqi ?? 0}
+            />
+          )}
         </div>
 
         {/* Pollutant Readings */}
