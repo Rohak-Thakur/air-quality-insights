@@ -16,9 +16,6 @@ const Index = () => {
   const { data: aqiData, isLoading, error, refetch, isFetching } = useAQIData();
   const location = useGeolocation(); 
 
-  const today = new Date();
-  const startDate = format(subDays(today, 6), "MMM dd, yyyy");
-  const endDate = format(today, "MMM dd, yyyy");
 
   const pollutants = aqiData ? [
   { name: "PM2.5", value: aqiData.pollutants.pm25, unit: "µg/m³", color: "#f97316" },
@@ -88,9 +85,9 @@ const Index = () => {
               <Skeleton className="h-[260px] rounded-2xl" />
             ) : (
               <AQITrendChart 
-                data={aqiData?.forecast ?? []} 
-                startDate={startDate}
-                endDate={endDate}
+                data={aqiData?.hourlyTrend?.data ?? []} 
+                startTime={aqiData?.hourlyTrend?.start_time}
+                endTime={aqiData?.hourlyTrend?.end_time}
               />
             )}
           </div>

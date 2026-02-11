@@ -32,16 +32,40 @@ export interface LocalAQIData {
       trend: string;
     };
   };
+  hourlyTrend?: HourlyTrendData;
+}
+
+export interface HourlyTrendData {
+  start_time: string;
+  end_time: string;
+  data: Array<{
+    hour: string;
+    timestamp: string;
+    avg_aqi: number;
+    category: string;
+    color: string;
+  }>;
 }
 
 export const fetchLocalAQIData = async (): Promise<LocalAQIData> => {
   try {
-    // Fetch current AQI from your FastAPI backend
-    const currentResponse = await fetch(`${API_BASE_URL}/api/current`);
+    // Fetch current AQI and hourly trend in parallel
+    const [currentResponse, hourlyResponse] = await Promise.all([
+      fetch(`${API_BASE_URL}/api/current`),
+      fetch(`${API_BASE_URL}/api/hourly-trend`)
+    ]);
+    
     if (!currentResponse.ok) {
       throw new Error('Failed to fetch current AQI data from local backend');
     }
+    
     const currentData = await currentResponse.json();
+    
+    // Get hourly trend (optional - don't fail if not available)
+    let hourlyTrendData = null;  // ⭐ RENAMED: hourlyTrend → hourlyTrendData
+    if (hourlyResponse.ok) {
+      hourlyTrendData = await hourlyResponse.json();  // ⭐ RENAMED
+    }
 
     // Fetch weekly trend for forecast
     const trendResponse = await fetch(`${API_BASE_URL}/api/weekly-trend`);
@@ -55,28 +79,29 @@ export const fetchLocalAQIData = async (): Promise<LocalAQIData> => {
       aqi: currentData.aqi,
       city: currentData.location,
       status: currentData.category,
-      temperature: Math.round(currentData.sensor_values.temperature * 10) / 10, // 1 decimal
-windSpeed: 3.6,
-humidity: Math.round(currentData.sensor_values.humidity * 10) / 10, // 1 decimal
+      temperature: Math.round(currentData.sensor_values.temperature * 10) / 10,
+      windSpeed: 3.6,
+      humidity: Math.round(currentData.sensor_values.humidity * 10) / 10,
       pollutants: {
-  pm25: Math.round(currentData.sensor_values.pm25),
-  pm10: Math.round(currentData.sensor_values.pm10),
-  co: Math.round(currentData.sensor_values.co * 10) / 10, // 1 decimal
-  so2: Math.round(currentData.sensor_values.so2 * 10) / 10,
-  nh3: Math.round(currentData.sensor_values.nh3 * 10) / 10,
-  voc: Math.round(currentData.sensor_values.voc * 100) / 100, // 2 decimals
-  benzene: Math.round(currentData.sensor_values.benzene * 10) / 10,
-  lpg: Math.round(currentData.sensor_values.lpg * 10) / 10,
-  smoke: Math.round(currentData.sensor_values.smoke * 10) / 10,
-  methane: Math.round(currentData.sensor_values.methane * 10) / 10,
-},
+        pm25: Math.round(currentData.sensor_values.pm25),
+        pm10: Math.round(currentData.sensor_values.pm10),
+        co: Math.round(currentData.sensor_values.co * 10) / 10,
+        so2: Math.round(currentData.sensor_values.so2 * 10) / 10,
+        nh3: Math.round(currentData.sensor_values.nh3 * 10) / 10,
+        voc: Math.round(currentData.sensor_values.voc * 100) / 100,
+        benzene: Math.round(currentData.sensor_values.benzene * 10) / 10,
+        lpg: Math.round(currentData.sensor_values.lpg * 10) / 10,
+        smoke: Math.round(currentData.sensor_values.smoke * 10) / 10,
+        methane: Math.round(currentData.sensor_values.methane * 10) / 10,
+      },
       forecast: trendData.data.map((day: any) => ({
         day: day.day_short,
         aqi: Math.round(day.avg_aqi),
       })),
       lastUpdated: currentData.timestamp,
-      reasoning: currentData.reasoning.short_summary, // ⭐ NEW!
-      predictions: currentData.predictions, // ⭐ NEW!
+      reasoning: currentData.reasoning.short_summary,
+      predictions: currentData.predictions,
+      hourlyTrend: hourlyTrendData,  // ⭐ CHANGED: hourlyTrend → hourlyTrendData
     };
   } catch (error) {
     console.error('Error fetching local AQI data:', error);
